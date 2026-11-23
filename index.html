@@ -45,6 +45,11 @@
       font-size: 12px;
       font-weight: 700;
     }
+    [contenteditable="true"]:focus {
+      outline: 2px dashed #FF4D12;
+      background-color: #FFF9F5;
+      padding: 2px;
+    }
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -61,20 +66,29 @@
 
   <div class="max-w-7xl mx-auto border-x-0 lg:border-x border-brand-black min-h-screen bg-[#EAE8E3] flex flex-col">
 
-    <!-- HEADER SUIZO CON LINK PRIORITARIO "PASSWORDS" -->
-    <header class="bg-brand-orange text-black p-6 border-b-2 border-brand-black min-h-[220px] lg:min-h-[240px] flex flex-col justify-between relative overflow-hidden">
+    <!-- HEADER SUIZO CON LINKS PRIORITARIOS: PASSWORDS & PROSPECTACIÓN -->
+    <header class="bg-brand-orange text-black p-6 border-b-2 border-brand-black min-h-[240px] flex flex-col justify-between relative overflow-hidden">
       
-      <!-- BARRA SUPERIOR CON BANDEROLA PRIORITARIA -->
-      <div class="flex flex-wrap justify-between items-center text-xs font-mono-custom uppercase tracking-wider font-bold gap-2">
+      <!-- BARRA SUPERIOR CON ACCESOS DIRECTOS -->
+      <div class="flex flex-wrap justify-between items-start text-xs font-mono-custom uppercase tracking-wider font-bold gap-2">
         <span>REPOS.LINX</span>
         
-        <!-- ACCESO DIRECTO PRIORITARIO: PASSWORDS -->
-        <a href="https://script.google.com/macros/s/AKfycbwWsG8juUFoJqgfxzlFKHBXyA5jSZpSvRYCNDER-M5aX8iJxBGvUgOLR6phSTMdD_-3Kw/exec" 
-           target="_blank" 
-           class="bg-black text-white px-3 py-1.5 border border-black flex items-center gap-2 hover:bg-white hover:text-black transition-colors font-bold shadow-md">
-          <span>PASSWORDS 🔒</span>
-          <span class="text-[9px] bg-brand-orange text-black px-1 py-0.2 font-black">PRIORITY ↗</span>
-        </a>
+        <!-- COLUMNA CENTRAL: PASSWORDS + PROSPECTACIÓN DEBAJO -->
+        <div class="flex flex-col items-stretch sm:items-center gap-1.5">
+          <a href="https://script.google.com/macros/s/AKfycbwWsG8juUFoJqgfxzlFKHBXyA5jSZpSvRYCNDER-M5aX8iJxBGvUgOLR6phSTMdD_-3Kw/exec" 
+             target="_blank" 
+             class="bg-black text-white px-3 py-1.5 border border-black flex items-center justify-between gap-2 hover:bg-white hover:text-black transition-colors font-bold shadow-md">
+            <span>PASSWORDS 🔒</span>
+            <span class="text-[9px] bg-brand-orange text-black px-1 py-0.2 font-black">PRIORITY ↗</span>
+          </a>
+
+          <a href="https://jonpisilmx.github.io/prospectos-derma/" 
+             target="_blank" 
+             class="bg-white text-black px-3 py-1 border border-black flex items-center justify-between gap-2 hover:bg-black hover:text-white transition-colors font-bold shadow-sm">
+            <span>PROSPECTACIÓN 📋</span>
+            <span class="text-[9px] bg-black text-white px-1 py-0.2 font-black">DERMA ↗</span>
+          </a>
+        </div>
 
         <span class="hidden sm:inline">[2026 WORKSTATION EDITION]</span>
       </div>
@@ -122,40 +136,46 @@
         <div id="projectList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
 
           <!-- 01 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="dr talavera instagram alterno">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-01" data-category="salud" data-title="dr talavera instagram alterno">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">01</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Dr. Talavera — Instagram Alterno</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Propuesta de "Instagram" alterno para publicar fotos e información médica sin restricciones de censura.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Dr. Talavera — Instagram Alterno</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Propuesta de "Instagram" alterno para publicar fotos e información médica sin restricciones de censura.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/instagramdrtalavera" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/instagramdrtalavera" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-01')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
           <!-- 02 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="dr talavera plan editorial octubre">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-02" data-category="salud" data-title="dr talavera plan editorial octubre">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">02</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Dr. Talavera — Plan Octubre</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Plan editorial y estrategia de publicaciones calendarizada para el mes de octubre.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Dr. Talavera — Plan Octubre</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Plan editorial y estrategia de publicaciones calendarizada para el mes de octubre.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/drtalavera/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/drtalavera/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-02')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
           <!-- 03: DR. MARCO ELIZARRARÁS -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="dr marco elizarraras caveli contenidos mazunte planeacion octubre entregas descargables">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-03" data-category="salud" data-title="dr marco elizarraras caveli contenidos mazunte planeacion octubre entregas descargables">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">03</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Dr. Marco Elizarrarás</h3>
-              <p class="text-xs text-gray-700 mb-3 font-mono-custom">Estrategia CAVELI para habitantes de Mazunte, planeación de contenidos de octubre y entregables.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Dr. Marco Elizarrarás</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-3 font-mono-custom">Estrategia CAVELI para habitantes de Mazunte, planeación de contenidos de octubre y entregables.</p>
             </div>
             <div class="flex flex-col gap-1.5 mt-2">
               <a href="https://jonpisilmx.github.io/propuestacaveli" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-1.5 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">
@@ -164,34 +184,38 @@
               <a href="https://jonpisilmx.github.io/dr-elizarraras-contenidos-octubre/" target="_blank" class="block w-full bg-gray-100 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">
                 PLANEACIÓN DE OCTUBRE ↗
               </a>
-              <a href="https://jonpisilmx.github.io/descargablesdrmarco/" target="_blank" class="block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-brand-orange hover:text-black transition-colors font-mono-custom">
+              <a href="https://jonpisilmx.github.io/descargablesdrmarco/" target="_blank" class="block w-full bg-gray-200 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">
                 ENTREGAS ↗
               </a>
+              <button onclick="saveCardToSheets('card-03')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
             </div>
           </article>
 
           <!-- 04: PROSPECTACIÓN CAVELI -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="prospectacion caveli medicos grupo medico caveli mazunte salud">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-04" data-category="salud" data-title="prospectacion caveli medicos grupo medico caveli mazunte salud">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">04</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Prospectación CAVELI</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Plataforma de prospección comercial y directorio especializado para Grupo Médico CAVELI.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Prospectación CAVELI</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Plataforma de prospección comercial y directorio especializado para Grupo Médico CAVELI.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/medicos-caveli/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/medicos-caveli/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-04')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
           <!-- 05: HOTEL POSADA SAN JOSÉ -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="hotel posada san jose analisis digital revenue entregas reels">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-05" data-category="hospitalidad" data-title="hotel posada san jose analisis digital revenue entregas reels">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">05</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Hospitalidad</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Hotel Posada San José</h3>
-              <p class="text-xs text-gray-700 mb-3 font-mono-custom">Análisis digital del negocio, landing de marca y entregas finales de contenido.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Hotel Posada San José</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-3 font-mono-custom">Análisis digital del negocio, landing de marca y entregas finales de contenido.</p>
             </div>
             <div class="flex flex-col gap-1.5 mt-2">
               <a href="https://jonpisilmx.github.io/posada-san-jose/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-1.5 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">
@@ -200,159 +224,198 @@
               <a href="https://jonpisilmx.github.io/hotel-posada-san-jose/" target="_blank" class="block w-full bg-gray-100 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">
                 LANDING DE MARCA ↗
               </a>
-              <a href="https://jonpisilmx.github.io/reelshpsj/" target="_blank" class="block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-brand-orange hover:text-black transition-colors font-mono-custom">
+              <a href="https://jonpisilmx.github.io/reelshpsj/" target="_blank" class="block w-full bg-gray-200 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">
                 ENTREGAS ↗
               </a>
+              <button onclick="saveCardToSheets('card-05')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
             </div>
           </article>
 
           <!-- 06: HOTEL EL TRIÁNGULO -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="hotel el triangulo manual de redes sociales redes social media">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-06" data-category="hospitalidad" data-title="hotel el triangulo manual de redes sociales redes social media">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">06</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Hospitalidad</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Hotel El Triángulo</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Manual estratégico de redes sociales, gestión de marca y lineamientos gráficos.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Hotel El Triángulo</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Manual estratégico de redes sociales, gestión de marca y lineamientos gráficos.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/eltriangulo/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">VER MANUAL DE REDES ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/eltriangulo/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">VER MANUAL DE REDES ↗</a>
+              <button onclick="saveCardToSheets('card-06')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
           <!-- 07: BRIDES TAKEOVER -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="brides takeover wedding content creator bodas eventos">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-07" data-category="hospitalidad" data-title="brides takeover wedding content creator bodas eventos">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">07</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Eventos</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Brides Takeover</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Servicio de creación de contenido en vivo y cobertura para bodas y eventos nupciales.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Brides Takeover</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Servicio de creación de contenido en vivo y cobertura para bodas y eventos nupciales.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/wedding-content-creator-/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/wedding-content-creator-/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-07')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
           <!-- 08: PLAN DE CONTACTO ASOC MEX HOT DE OAX -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="plan de contacto asociacion de hoteles de oaxaca asoc mex hot de oax">
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-08" data-category="hospitalidad" data-title="plan de contacto asociacion de hoteles de oaxaca asoc mex hot de oax">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">08</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Hospitalidad</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Asoc. Hoteles de Oaxaca</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Plan de contacto y prospección comercial estratégica para la Asociación de Hoteles de Oaxaca.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Asoc. Hoteles de Oaxaca</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Plan de contacto y prospección comercial estratégica para la Asociación de Hoteles de Oaxaca.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/asoc-mex-hot-de-oax/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/asoc-mex-hot-de-oax/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-08')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
-          <!-- 09 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="colegio skinner propuesta contenidos octubre educacion">
+          <!-- 09: COLEGIO SKINNER -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-09" data-category="salud" data-title="colegio skinner propuesta contenidos octubre educacion">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">09</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Educación</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Colegio Skinner</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Estrategia de comunicación y propuesta de contenidos calendarizados para el mes de octubre.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Colegio Skinner</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Estrategia de comunicación y propuesta de contenidos calendarizados para el mes de octubre.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/skinner-contenidos-octubre/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/skinner-contenidos-octubre/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-09')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
-          <!-- 10 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="fernanda rangel hub recursos control proyecto">
+          <!-- 10: EN CUENTOS TE ENCUENTRO (NUEVA TARJETA) -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-10" data-category="salud" data-title="en cuentos te encuentro fundacion control contenidos educacion">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">10</span>
-                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Gestión</span>
+                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Educación</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Fernanda Rangel — Hub de Recursos</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Plataforma de control de proyecto y hub de recursos centralizado para Fernanda Rangel.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">En Cuentos te Encuentro</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Escritorio de control de proyecto, repositorio de materiales y seguimiento editorial.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/ferrangel-controldeproyecto-y-recursos/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/control-encuentos/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR CONTROL ↗</a>
+              <button onclick="saveCardToSheets('card-10')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
-          <!-- 11 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="dra yosadara martinez propuesta contenidos calendario">
+          <!-- 11: FERNANDA RANGEL (CON ESTADÍSTICAS DE OCTUBRE) -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-11" data-category="hospitalidad" data-title="fernanda rangel hub recursos control proyecto estadisticas octubre reporte">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">11</span>
-                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
+                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Gestión</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Dra. Yosadara Martínez — Contenidos</h3>
-              <p class="text-xs text-gray-700 mb-2 font-mono-custom">Propuesta de contenidos y estructura de calendario sugerido.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Fernanda Rangel — Hub de Recursos</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-3 font-mono-custom">Plataforma de control de proyecto, recursos centralizados y reporte de métricas mensuales.</p>
             </div>
-            <div class="flex flex-col gap-2 mt-2">
-              <a href="https://jonpisilmx.github.io/planeaciondrayosadara/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">PLAN COMPLETO ↗</a>
-              <a href="https://jonpisilmx.github.io/propuesta.dra.yosadaramartinez/" target="_blank" class="block w-full bg-gray-100 text-black font-bold text-center py-1.5 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">VER PRIMER ACERCAMIENTO ↗</a>
+            <div class="flex flex-col gap-1.5 mt-2">
+              <a href="https://jonpisilmx.github.io/ferrangel-controldeproyecto-y-recursos/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-1.5 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">HUB DE RECURSOS ↗</a>
+              <a href="https://jonpisilmx.github.io/reporte-soyferr-01/" target="_blank" class="block w-full bg-gray-100 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">ESTADÍSTICAS OCTUBRE ↗</a>
+              <button onclick="saveCardToSheets('card-11')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
             </div>
           </article>
 
-          <!-- 12 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="hotel renata mermejita estrategia contenidos">
+          <!-- 12: DRA. YOSADARA MARTÍNEZ -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-12" data-category="salud" data-title="dra yosadara martinez propuesta contenidos calendario">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">12</span>
-                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Hospitalidad</span>
+                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Hotel Renata Mermejita</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Estrategia integral de contenidos de comunicación para el hotel boutique en Playa Mermejita.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Dra. Yosadara Martínez — Contenidos</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-2 font-mono-custom">Propuesta de contenidos y estructura de calendario sugerido.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/calendariorenata/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5 mt-2">
+              <a href="https://jonpisilmx.github.io/planeaciondrayosadara/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-1.5 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">PLAN COMPLETO ↗</a>
+              <a href="https://jonpisilmx.github.io/propuesta.dra.yosadaramartinez/" target="_blank" class="block w-full bg-gray-100 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">VER PRIMER ACERCAMIENTO ↗</a>
+              <button onclick="saveCardToSheets('card-12')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
-          <!-- 13 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="salud" data-title="dra gina biopeau calendario trabajo diario">
+          <!-- 13: HOTEL RENATA MERMEJITA -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-13" data-category="hospitalidad" data-title="hotel renata mermejita estrategia contenidos">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">13</span>
-                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
+                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Hospitalidad</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Dra. Gina Biopeau — Gestión Diario</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Propuesta de administración y optimización del calendario diario de atención médica.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Hotel Renata Mermejita</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Estrategia integral de contenidos de comunicación para el hotel boutique en Playa Mermejita.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/calendario-biopeau/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/calendariorenata/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-13')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
-          <!-- 14 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="herramientas" data-title="ushy magical travels cupones cenzontle lenita">
+          <!-- 14: DRA. GINA BIOPEAU -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-14" data-category="salud" data-title="dra gina biopeau calendario trabajo diario">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">14</span>
-                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Turismo</span>
+                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Salud</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Ushy Travels — Cupones</h3>
-              <p class="text-xs text-gray-700 mb-2 font-mono-custom">Demos interactivas de cupones de promoción digital para proyectos locales.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Dra. Gina Biopeau — Gestión Diario</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Propuesta de administración y optimización del calendario diario de atención médica.</p>
             </div>
-            <div class="grid grid-cols-2 gap-2 mt-2">
-              <a href="https://jonpisilmx.github.io/cupon-cenzontle/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors">CENZONTLE ↗</a>
-              <a href="https://jonpisilmx.github.io/cupon-lenita/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors">LEÑITA ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/calendario-biopeau/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+              <button onclick="saveCardToSheets('card-14')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
             </div>
           </article>
 
-          <!-- 15 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="hospitalidad" data-title="ushy magical travels pagina reservas landing">
+          <!-- 15: USHY MAGICAL TRAVELS (CONSOLIDADA: ESCRITORIO, RESERVAS Y CUPONES) -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-15" data-category="hospitalidad" data-title="ushy magical travels escritorio de trabajo cupones cenzontle lenita pagina reservas landing turismo">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">15</span>
-                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Hospitalidad</span>
+                <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Turismo</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Ushy Travels — Reservas</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Página interactiva de recepción de reservas y experiencias para la agencia de viajes.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Ushy Magical Travels — Hub</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-3 font-mono-custom">Escritorio de trabajo, plataforma de reservas y cupones digitales para experiencias locales.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/reserva/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR PITCH ↗</a>
+            <div class="flex flex-col gap-1.5 mt-2">
+              <a href="https://jonpisilmx.github.io/escritorio-ushy/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-1.5 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">
+                ESCRITORIO DE TRABAJO ↗
+              </a>
+              <a href="https://jonpisilmx.github.io/reserva/" target="_blank" class="block w-full bg-gray-100 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">
+                PÁGINA DE RESERVAS ↗
+              </a>
+              <div class="grid grid-cols-2 gap-1.5">
+                <a href="https://jonpisilmx.github.io/cupon-cenzontle/" target="_blank" class="block w-full bg-gray-200 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">CUPÓN CENZONTLE ↗</a>
+                <a href="https://jonpisilmx.github.io/cupon-lenita/" target="_blank" class="block w-full bg-gray-200 text-black font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-black hover:text-white transition-colors font-mono-custom">CUPÓN LEÑITA ↗</a>
+              </div>
+              <button onclick="saveCardToSheets('card-15')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
-          <!-- 16 -->
-          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-category="herramientas" data-title="administrador gastos viaje octubre veka veka familia">
+          <!-- 16: GASTOS DE VIAJE -->
+          <article class="brutalist-card bg-white p-4 flex flex-col justify-between" data-id="card-16" data-category="herramientas" data-title="administrador gastos viaje octubre veka familia">
             <div>
               <div class="flex justify-between items-start mb-2">
                 <span class="badge-number">16</span>
                 <span class="text-[10px] font-mono-custom font-bold uppercase tracking-widest bg-gray-200 px-2 py-0.5 border border-black">Herramientas</span>
               </div>
-              <h3 class="text-base font-extrabold leading-tight uppercase mb-1">Gastos de Viaje — Octubre</h3>
-              <p class="text-xs text-gray-700 mb-4 font-mono-custom">Web app para control y gestión de gastos compartidos durante el viaje grupal con Veka.</p>
+              <h3 contenteditable="true" class="card-title text-base font-extrabold leading-tight uppercase mb-1">Gastos de Viaje — Octubre</h3>
+              <p contenteditable="true" class="card-desc text-xs text-gray-700 mb-4 font-mono-custom">Web app para control y gestión de gastos compartidos durante el viaje grupal con Veka.</p>
             </div>
-            <a href="https://jonpisilmx.github.io/gastosdeviaje/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR WEB APP ↗</a>
+            <div class="flex flex-col gap-1.5">
+              <a href="https://jonpisilmx.github.io/gastosdeviaje/" target="_blank" class="block w-full bg-brand-orange text-black font-bold text-center py-2 text-xs uppercase border border-black hover:bg-black hover:text-white transition-colors">ABRIR WEB APP ↗</a>
+              <button onclick="saveCardToSheets('card-16')" class="save-btn block w-full bg-black text-white font-bold text-center py-1 text-[10px] uppercase border border-black hover:bg-green-600 transition-colors font-mono-custom">GUARDAR EN SHEETS 💾</button>
+            </div>
           </article>
 
         </div>
@@ -457,6 +520,59 @@
   </div>
 
   <script>
+    // URL DE TU WEB APP DE GOOGLE APPS SCRIPT PARA SINCRONIZAR CON SHEETS
+    const SHEETS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycb.../exec';
+
+    async function saveCardToSheets(cardId) {
+      const card = document.querySelector(`[data-id="${cardId}"]`);
+      if (!card) return;
+
+      const title = card.querySelector('.card-title')?.innerText.trim();
+      const desc = card.querySelector('.card-desc')?.innerText.trim();
+      const category = card.dataset.category || '';
+      const saveBtn = card.querySelector('.save-btn');
+
+      if (saveBtn) {
+        saveBtn.innerText = 'ENVIANDO... ⏳';
+        saveBtn.disabled = true;
+      }
+
+      const payload = {
+        cardId: cardId,
+        title: title,
+        description: desc,
+        category: category,
+        updatedAt: new Date().toISOString()
+      };
+
+      try {
+        await fetch(SHEETS_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+
+        if (saveBtn) {
+          saveBtn.innerText = '¡GUARDADO EN SHEETS! ✅';
+          saveBtn.classList.remove('bg-black');
+          saveBtn.classList.add('bg-green-600');
+          setTimeout(() => {
+            saveBtn.innerText = 'GUARDAR EN SHEETS 💾';
+            saveBtn.classList.remove('bg-green-600');
+            saveBtn.classList.add('bg-black');
+            saveBtn.disabled = false;
+          }, 2500);
+        }
+      } catch (error) {
+        console.error('Error enviando a Sheets:', error);
+        if (saveBtn) {
+          saveBtn.innerText = 'ERROR AL GUARDAR ❌';
+          saveBtn.disabled = false;
+        }
+      }
+    }
+
     // MOTOR DE SÍNTESIS DE AUDIO REAL (WEB AUDIO API)
     let ctx = null;
     let binauralOsc1 = null;
